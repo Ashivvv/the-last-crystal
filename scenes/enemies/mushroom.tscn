@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/common/skin.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/jamur/jamur_01_idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/jamur/jamur_02_jalan.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/jamur/jamur_05_kena_serangan.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/jamur/jamur_05_kena_serangan.png" id="t3"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t1")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t2")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t3")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 5
+}]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(24, 28)
+
+[sub_resource type="RectangleShape2D" id="hit"]
+size = Vector2(26, 30)
+
+[node name="Mushroom" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1")
+speed = 35.0
+half_width = 12.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, -7.4)
+scale = Vector2(0.34, 0.34)
+sprite_frames = SubResource("frames")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("hit")

@@ -1,0 +1,24 @@
+ARTSET INTEGRATION - THE LAST CRYSTAL
+
+Perubahan:
+- Artset PNG ditempatkan di assets/sprites/ui/artset/.
+- Tombol UI memakai button_primary.png untuk keadaan normal/hover,
+  button_secondary.png untuk keadaan ditekan, dan button_disabled.png
+  untuk keadaan nonaktif. Gambar tombol menggunakan StyleBoxTexture 9-slice
+  agar sudut serta ornamen tidak ikut gepeng ketika ukuran tombol berubah.
+- Panel halaman Pilih Level dan Pengaturan memakai panel_frame_large.png
+  sebagai bingkai dekoratif dengan latar gelap.
+- Menu utama tetap memakai CenterContainer, logo diperkecil sedikit agar
+  seluruh tombol tetap muat di layar, dan divider_crystal.png ditambahkan
+  di bawah logo.
+- Seluruh tombol yang dibuat melalui UI.button memakai ukuran dan gaya sama.
+
+Aset ikon dan dekorasi lain juga disimpan untuk pemakaian berikutnya:
+icon_back.png, icon_close.png, icon_crystal.png, icon_settings.png,
+icon_frame_square.png, crystal_blue.png, panel_frame_small.png,
+tab_button_left.png, dan tab_button_right.png.
+
+Catatan pengujian:
+Proyek telah diperiksa secara statis dan arsip diuji. Godot tidak tersedia
+pada lingkungan pengemasan ini, sehingga proyek tetap perlu dibuka dan
+periksa sekali di Godot 4.2 atau lebih baru untuk uji tampilan/runtime.

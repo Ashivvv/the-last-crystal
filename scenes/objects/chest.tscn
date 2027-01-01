@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/pickup.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/common/skin.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/peti_harta.png" id="t0"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(30, 28)
+
+[node name="Chest" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1")
+kind = "chest"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Sprite" type="Sprite2D" parent="Visual"]
+texture = ExtResource("t0")

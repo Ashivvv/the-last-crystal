@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/common/skin.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/slime/slime_01_idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/slime/slime_02_gerak_lompat.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/slime/slime_03_persiapan_melompat.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/slime/slime_04_kena_serangan.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/slime/slime_05_kalah_uap.png" id="t4"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t2")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t3")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t4")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 5
+}]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(26, 20)
+
+[sub_resource type="RectangleShape2D" id="hit"]
+size = Vector2(28, 22)
+
+[node name="Slime" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1")
+speed = 50.0
+half_width = 13.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, -8.6)
+scale = Vector2(0.32, 0.32)
+sprite_frames = SubResource("frames")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("hit")

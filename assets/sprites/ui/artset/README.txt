@@ -1,0 +1,1 @@
+Artset UI The Last Crystal\n\nbutton_primary.png: tombol utama/hover\nbutton_secondary.png: keadaan ditekan\nbutton_disabled.png: tombol nonaktif\npanel_frame_large.png: bingkai panel menu/pengaturan\npanel_frame_small.png: bingkai panel kecil\ndivider_crystal.png: pemisah dekoratif menu\nIkon lain tersedia untuk pengembangan panel berikutnya.\n

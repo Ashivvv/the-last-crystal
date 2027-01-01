@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/common/skin.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bat/kelelawar_01_terbang_01.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bat/kelelawar_02_terbang_02.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bat/kelelawar_03_terbang_03.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bat/kelelawar_04_terbang_04.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bat/kelelawar_06_kalah_jatuh.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bat/kelelawar_06_kalah_jatuh.png" id="t5"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t4")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t5")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 5
+}]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(26, 18)
+
+[sub_resource type="RectangleShape2D" id="hit"]
+size = Vector2(28, 20)
+
+[node name="Bat" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1")
+speed = 70.0
+flying = true
+patrol_distance = 80.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, 0)
+scale = Vector2(0.28, 0.28)
+sprite_frames = SubResource("frames")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("hit")
