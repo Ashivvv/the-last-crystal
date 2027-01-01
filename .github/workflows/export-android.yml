@@ -17,6 +17,45 @@ jobs:
         with:
           lfs: true
 
+      - name: Setup Export Templates & Editor Settings
+        run: |
+          mkdir -p "$HOME/.local/share/godot"
+          mkdir -p "$HOME/.config/godot"
+          cp -r /root/.local/share/godot/export_templates "$HOME/.local/share/godot/" 2>/dev/null || true
+
+          # Deteksi lokasi Java SDK (JDK) di container
+          JAVA_PATH=$(dirname $(dirname $(readlink -f $(which java))))
+          echo "JAVA_HOME=$JAVA_PATH" >> $GITHUB_ENV
+
+          # Buat debug.keystore otomatis
+          keytool -genkeypair -v \
+            -keystore "$HOME/.local/share/godot/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+          # Tulis pengaturan Android SDK, Java SDK, dan keystore ke Editor Settings Godot 4.8
+          cat <<EOF > "$HOME/.config/godot/editor_settings-4.8.tres"
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_PATH"
+          export/android/android_sdk_path = "/usr/lib/android-sdk"
+          export/android/debug_keystore = "$HOME/.local/share/godot/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Install Android build-tools 36.1.0 (if missing)
+        run: |
+          if [ ! -d "/usr/lib/android-sdk/build-tools/36.1.0" ]; then
+            yes | sdkmanager "build-tools;36.1.0" || true
+          fi
+
       - name: Setup output directory
         run: mkdir -v -p build/android
 
