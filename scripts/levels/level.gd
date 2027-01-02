@@ -33,6 +33,7 @@ const OBJECTS := {
 	"U": [preload("res://scenes/objects/wind.tscn"), 16.0],
 	"Y": [preload("res://scenes/objects/moving_platform.tscn"), 16.0],
 	"G": [preload("res://scenes/objects/saw.tscn"), 8.0],
+	"Z": [preload("res://scenes/objects/saw.tscn"), 8.0], # gergaji bergerak
 }
 
 ## Keluarga aset yang dipakai objek pada tema baru.
@@ -168,6 +169,8 @@ func _spawn(symbol: String, column: int, row: int) -> void:
 		node.axis = Vector2.DOWN
 		node.distance = 96.0
 		node.period = 5.0
+	if symbol == "Z":
+		node.travel = 48.0
 	if symbol == "X":
 		var line: String = data.rows[row]
 		var start := column
